@@ -1,0 +1,18 @@
+[o] Root
+    [-] Recharge
+        -^- BatteryLow
+            --> BatteryOK
+        -^- ChargeTimeout
+            --> GoToDock
+    {-} Delivery
+        --> ParcelAvailable
+        --> PickParcel
+        -^- TryRoutes
+            [o] Navigate
+                [-] FollowRoute
+                    --> PathClear
+                    --> MoveToDestination
+                --> TakeOtherRoute
+        --> DeliverParcel
+        --> ReturnToDock
+    --> Idle
